@@ -1,0 +1,78 @@
+Act as an expert Full-Stack Developer and UI/UX Designer. I want you to build a complete, professional, and modern web application for "StageFlow" - an Internship & PFE (Final Year Project) Management Platform for a university.
+
+1. Tech Stack & Design System
+Framework: React + TypeScript + Vite.
+Styling: Tailwind CSS + shadcn/ui (use their components extensively: Data Tables, Cards, Badges, Dialogs, Forms, Dropdowns).
+Icons: Lucide React.
+Colors: Professional and Academic. Use a primary shade of Navy Blue/Indigo (trust, education), with accents of Emerald Green (for success/approved) and Amber/Orange (for pending/warnings). Background should be very light gray (slate-50) for the main layout, white for the cards.
+Typography: Clean, modern sans-serif (Inter or Roboto).
+Vibe: Enterprise SaaS (like Notion or Linear), clean, lots of whitespace, highly readable data tables.
+2. Global Layout Structure
+The app requires a Role-Based Access Control (RBAC) layout. Create a persistent Left Sidebar for navigation and a Top Header.
+
+Top Header: Contains the App Logo (StageFlow), a Global Search bar, a Notification Bell icon (with a red badge for unread count), and a User Avatar/Dropdown (Profile, Settings, Logout).
+Left Sidebar: Navigation links change based on the active role. Include a Role Switcher dropdown at the top of the sidebar for demo purposes (to switch view between Admin, Student, Teacher).
+3. Roles & Navigation (Sidebar Menus)
+A. Student Role Navigation:
+
+Tableau de bord (Dashboard)
+Offres de stages (Marketplace)
+Mon Stage (My Internship)
+Journal de bord (Logbook)
+Documents & Rapports
+B. Teacher (Encadrant) Role Navigation:
+
+Tableau de bord
+Mes Sujets (My Offers)
+Mes Étudiants (My Students)
+Évaluations (Grading)
+C. Admin Role Navigation:
+
+Tableau de bord
+Gestion des Offres
+Gestion des Conventions
+Planification Soutenances
+Paramètres (Settings)
+4. Detailed Page Specifications (Build these views)
+PAGE 1: Authentication (Login Page)
+Clean centered card layout.
+Email & Password inputs.
+"Se connecter" button.
+Links: "Mot de passe oublié ?", "Créer un compte".
+PAGE 2: Student Dashboard
+Welcome Banner: "Bonjour, [Nom] ! Voici l'avancement de votre recherche de stage."
+Progress Tracker: A horizontal Stepper (Shadcn Steps) showing: 1. Candidature ✅ -> 2. Convention Signée ⏳ -> 3. En cours de stage 🔒 -> 4. Soutenance 🔒.
+Stats Cards (Grid of 3): "Candidatures Envoyées" (3), "Entretiens Planifiés" (1), "Offres Sauvegardées" (5).
+Recent Activity Feed: A list of recent actions ("Vous avez postulé à 'Développeur React chez Capgemini'", "Nouveau message de M. Dupont").
+PAGE 3: Student - Offres de stages (Marketplace)
+Top Filters: Search bar, Dropdown "Filière" (Informatique, Gestion...), Dropdown "Technologies" (React, Python...).
+Layout: A Grid of Cards.
+Card Content: Company Logo placeholder, Job Title (e.g., "Stage Développeur Fullstack"), Company Name, Location with map-pin icon, Tags/Badges for technologies (e.g., React Node.js), "Postulé" or "Postuler" button.
+Pagination at the bottom.
+PAGE 4: Student - Mon Stage (Details & Workflow)
+Header: "Stage chez [Entreprise] - Encadré par [Enseignant]"
+Convention Status Card: A card showing the signing progress. 4 avatars/names: Étudiant (✅ Signé), Enseignant (✅ Signé), Entreprise (⏳ En attente), Administration (🔒 En attente). A button to "Télécharger la Convention" (disabled until all signed).
+Logbook Section: A chat-like or list interface showing weekly entries. An "Ajouter une entrée" button opening a Dialog form with a Rich Text Editor and Date picker.
+Deliverables Section: A Dropzone area (Drag & drop) to upload "Rapport PFE" and "Code Source (zip/github link)".
+PAGE 5: Teacher - Mes Sujets
+Page Header: Title "Mes Sujets Proposés" + a large "Créer un Nouveau Sujet" button.
+Data Table (Shadcn DataTable): Columns: Titre du Sujet, Filière Ciblée, Technologies, Statut (Publié/Brouillon), Candidats (2/3), Actions (Edit/Delete).
+Create Offer Dialog: Clicking the button opens a large side-sheet or dialog with a form: Title, Description (Textarea), Required Skills (Multi-select), Max Students (Number input).
+PAGE 6: Teacher - Mes Étudiants (Tracking)
+A List of assigned students.
+Clicking a student expands or opens a page showing: Student Info, Logbook timeline (read-only with ability to add a comment), Uploaded documents preview, and a "Grading Form" (Sliders or inputs for Note Rapport, Note Soutenance, Note Entreprise).
+PAGE 7: Admin - Dashboard (The Command Center)
+Global Stats: Total Étudiants, Stages en cours, Conventions en attente, Soutenances planifiées.
+Urgent Actions Card: "Conventions à signer" (List of pending items with a quick "Approuver" button).
+Soutenances Calendar: A Calendar view (like Google Calendar) blocking time slots for defenses, color-coded by major/filière.
+PAGE 8: Admin - Planification Soutenances
+Split View: Left side is a list of "Étudiants en attente de soutenance". Right side is a Form to assign: Date, Heure, Salle (Room), Jury 1, Jury 2.
+Use drag-and-drop UI if possible, or a simple intuitive form.
+5. Important UI/UX Rules
+Use Toast notifications for actions (e.g., "Candidature envoyée avec succès !").
+All forms must have proper validation states (red borders, error messages).
+Use Skeleton loaders for initial page loads to make it feel fast.
+Make sure the layout is responsive (Sidebar collapses to a hamburger menu on mobile).
+All text in the UI must be in French.
+Please generate the complete React application structure, starting with the Layout, the Dashboard, and then the specific pages. Write clean, modular code.
+
